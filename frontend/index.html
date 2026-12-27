@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skin Cancer Detector — AI-Assisted Skin Lesion Analysis</title>
+  <meta name="description" content="Skin Cancer Detector is an academic research platform for AI-assisted skin-lesion image analysis across nine categories, powered by deep learning." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" data-icon="scan"></span>
+        <span>Skin Cancer <em>Detector</em></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#how-it-works">How It Works</a></li>
+        <li><a href="technology.html">AI Technology</a></li>
+        <li><a href="about.html">About Research</a></li>
+        <li><a href="history.html">History</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="analyze.html" class="btn btn-primary btn-sm">Analyze Now</a>
+        <button class="nav-toggle" aria-label="Toggle navigation" data-icon-html="menu"></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow"><span data-icon="sparkles"></span> AI-Powered Dermatology Research</span>
+          <h1>Your Skin Deserves <span class="accent">Smarter Attention.</span></h1>
+          <p class="hero-sub">
+            Explore AI-assisted skin-lesion image analysis powered by deep learning technology.
+            Get image-based insights across nine skin-lesion categories.
+          </p>
+          <div class="hero-actions">
+            <a href="analyze.html" class="btn btn-primary btn-lg">Analyze Your Image</a>
+            <a href="technology.html" class="btn btn-secondary btn-lg">Explore Our Technology</a>
+          </div>
+          <div class="hero-badges">
+            <span class="hero-badge"><span data-icon="checkCircle"></span> Real deep learning model — no simulated results</span>
+            <span class="hero-badge"><span data-icon="grid"></span> Nine lesion categories analyzed</span>
+            <span class="hero-badge"><span data-icon="shield"></span> Images are never stored without consent</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="scan-card">
+            <div class="scan-window">
+              <span data-icon="scan"></span>
+              <div class="scan-line"></div>
+            </div>
+            <div class="scan-meta">
+              <div>
+                <div class="label">Lesion Analysis Engine</div>
+                <div class="sub">DenseNet-201 · Deep Learning</div>
+              </div>
+              <span class="pulse-dot"></span>
+            </div>
+          </div>
+          <div class="float-chip chip-a"><span data-icon="layers"></span> 9 classes <span class="chip-bar"><i></i></span></div>
+          <div class="float-chip chip-b"><span data-icon="cpu"></span> Neural inference <span class="chip-bar"><i></i></span></div>
+          <div class="float-chip chip-c"><span data-icon="shield"></span> Research use <span class="chip-bar"><i></i></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">How It Works</span>
+          <h2>From image to insight in three steps</h2>
+          <p>A streamlined analysis flow designed around the way dermatology research images are processed.</p>
+        </div>
+        <div class="card-grid grid-3">
+          <div class="card reveal">
+            <div class="icon-tile"><span data-icon="upload"></span></div>
+            <span class="step-num">STEP 01</span>
+            <h3>Upload a lesion image</h3>
+            <p>Drag and drop or browse for a clear JPG or PNG photograph of a skin lesion. Your image is validated and previewed before anything is submitted.</p>
+          </div>
+          <div class="card reveal reveal-d1">
+            <div class="icon-tile"><span data-icon="cpu"></span></div>
+            <span class="step-num">STEP 02</span>
+            <h3>Deep learning inference</h3>
+            <p>The image is preprocessed exactly as during model training, then analyzed by a DenseNet-201 based convolutional network trained on ISIC skin-lesion data.</p>
+          </div>
+          <div class="card reveal reveal-d2">
+            <div class="icon-tile"><span data-icon="target"></span></div>
+            <span class="step-num">STEP 03</span>
+            <h3>Review your results</h3>
+            <p>A premium dashboard presents the highest-scoring category and the full score distribution across all nine classes with charts and rankings.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI-POWERED ANALYSIS -->
+    <section class="section tint">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">AI-Powered Image Analysis</span>
+          <h2>Built on a genuine trained model</h2>
+          <p>Skin Cancer Detector runs real inference on a trained Keras model. Every score you see comes directly from the network — nothing is simulated.</p>
+        </div>
+        <div class="card-grid grid-3">
+          <div class="card reveal">
+            <div class="icon-tile"><span data-icon="layers"></span></div>
+            <h3>DenseNet-201 backbone</h3>
+            <p>The classifier is built on the DenseNet-201 convolutional architecture, a densely connected network well suited to fine-grained medical image features.</p>
+          </div>
+          <div class="card reveal reveal-d1">
+            <div class="icon-tile"><span data-icon="sparkles"></span></div>
+            <h3>GAN-augmented training</h3>
+            <p>Conditional GANs were used in the underlying research to generate synthetic lesion images, addressing class imbalance in the ISIC dataset.</p>
+          </div>
+          <div class="card reveal reveal-d2">
+            <div class="icon-tile"><span data-icon="grid"></span></div>
+            <h3>Nine-class classification</h3>
+            <p>Each image is scored against nine distinct skin-lesion categories, from melanoma and basal cell carcinoma to benign nevi and vascular lesions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NINE-CLASS CLASSIFICATION -->
+    <section class="section" id="classes">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Nine-Class Classification</span>
+          <h2>Categories the model recognizes</h2>
+          <p>Every analysis returns a complete score profile across these categories, ranked by the model's confidence.</p>
+        </div>
+        <div class="class-grid reveal" id="class-chip-grid"><!-- populated by app.js --></div>
+      </div>
+    </section>
+
+    <!-- RESEARCH & TECHNOLOGY -->
+    <section class="section tint">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Research and Technology</span>
+          <h2>Academic research, engineered properly</h2>
+        </div>
+        <div class="card-grid grid-2">
+          <div class="card reveal">
+            <div class="icon-tile"><span data-icon="flask"></span></div>
+            <h3>The research behind it</h3>
+            <p>This platform demonstrates the findings of "Enhancing Healthcare Using Generative Adversarial Networks: A Skin Cancer Application" — a B.Tech computer science research project exploring conditional GANs for medical image augmentation.</p>
+            <a href="about.html" class="btn btn-ghost btn-sm" style="margin-top:8px">About the research <span data-icon="arrowRight"></span></a>
+          </div>
+          <div class="card reveal reveal-d1">
+            <div class="icon-tile"><span data-icon="server"></span></div>
+            <h3>A real full-stack architecture</h3>
+            <p>A Python FastAPI inference service loads the trained model once and serves predictions. A Java Spring Boot backend handles REST APIs, validation, and persistence, with prediction history in a SQL database.</p>
+            <a href="technology.html" class="btn btn-ghost btn-sm" style="margin-top:8px">Explore the stack <span data-icon="arrowRight"></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY DERMASCAN AI -->
+    <section class="section" id="why">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Why Skin Cancer Detector</span>
+          <h2>Honest AI, engineered for trust</h2>
+        </div>
+        <div class="card-grid grid-3">
+          <div class="card reveal">
+            <div class="icon-tile"><span data-icon="zap"></span></div>
+            <h3>Transparent scores</h3>
+            <p>All nine model scores are shown — the full distribution, not just the winner — so you can judge the model's certainty yourself.</p>
+          </div>
+          <div class="card reveal reveal-d1">
+            <div class="icon-tile"><span data-icon="lock"></span></div>
+            <h3>Privacy by design</h3>
+            <p>Uploaded images are analyzed, not archived. Results are saved to history only when you explicitly choose to save them.</p>
+          </div>
+          <div class="card reveal reveal-d2">
+            <div class="icon-tile"><span data-icon="stethoscope"></span></div>
+            <h3>Research-first framing</h3>
+            <p>The platform is explicit about what it is: an educational research demonstration. It never claims to diagnose disease.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section tint" id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Frequently Asked Questions</span>
+          <h2>Everything you might be wondering</h2>
+        </div>
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button class="faq-q">Is Skin Cancer Detector a medical diagnosis tool? <span data-icon="chevron"></span></button>
+            <div class="faq-a"><p>No. This is an experimental academic research platform. Its outputs are image-based model scores for educational purposes and must never replace evaluation by a qualified dermatologist.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">What happens to my uploaded image? <span data-icon="chevron"></span></button>
+            <div class="faq-a"><p>Your image is sent to the analysis service, processed by the model, and is not permanently stored. Prediction history records only class scores and a timestamp, and only if you choose to save it.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">What does the model actually measure? <span data-icon="chevron"></span></button>
+            <div class="faq-a"><p>The network outputs a score for each of the nine lesion categories. The dashboard displays the highest-scoring category and the complete distribution. These are raw model outputs, not clinically calibrated probabilities.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">What kind of image works best? <span data-icon="chevron"></span></button>
+            <div class="faq-a"><p>A clear, well-lit, in-focus photograph of a single skin lesion, in JPG or PNG format. Blurred, distant, or poorly lit images will produce less meaningful results.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q">Can I rely on the confidence percentage? <span data-icon="chevron"></span></button>
+            <div class="faq-a"><p>Treat it as a research signal, not a clinical probability. The model reflects what it learned from its training data and can be wrong. Always consult a professional for any skin concern.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEDICAL DISCLAIMER -->
+    <section class="section">
+      <div class="container">
+        <div class="disclaimer-band reveal">
+          <span data-icon="alert"></span>
+          <div>
+            <h3>Medical Disclaimer</h3>
+            <p>This platform provides experimental AI-assisted skin-lesion image analysis for educational and research purposes. Its predictions are not a medical diagnosis and must not replace professional dermatological evaluation.</p>
+            <p>If you have concerns about a skin lesion, please consult a qualified dermatologist. Do not use this tool to make health decisions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="cta-band reveal">
+          <h2>Ready to see the model in action?</h2>
+          <p>Upload a lesion image and explore the full nine-class analysis dashboard.</p>
+          <a href="analyze.html" class="btn btn-primary btn-lg">Analyze Your Image</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" style="color:#fff">
+            <span class="brand-mark" data-icon="scan"></span>
+            <span>Skin Cancer <em>Detector</em></span>
+          </a>
+          <p>AI-assisted skin-lesion image analysis for education and research, powered by a DenseNet-201 deep learning model.</p>
+        </div>
+        <div>
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="analyze.html">Analyze Image</a></li>
+            <li><a href="history.html">Prediction History</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Research</h4>
+          <ul>
+            <li><a href="about.html">About Research</a></li>
+            <li><a href="technology.html">AI Technology</a></li>
+            <li><a href="privacy.html">Privacy &amp; Disclaimer</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Important</h4>
+          <ul>
+            <li>For educational and research use only</li>
+            <li>Not a medical device</li>
+            <li>Not a substitute for professional care</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="footer-year"></span> Skin Cancer Detector — Academic Research Project</span>
+        <span>Experimental AI research platform · Not for clinical use</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/config.js"></script>
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>

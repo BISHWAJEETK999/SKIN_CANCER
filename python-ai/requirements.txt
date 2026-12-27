@@ -1,0 +1,12 @@
+# Skin Cancer Detector — Python AI inference service
+# Install with:  pip install -r requirements.txt
+#
+# TensorFlow pulls a large set of dependencies; on CPU-only machines the
+# standard `tensorflow` wheel works out of the box.
+
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+python-multipart==0.0.9
+tensorflow==2.16.2
+numpy==1.26.4
+Pillow==10.4.0

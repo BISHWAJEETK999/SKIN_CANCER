@@ -1,0 +1,21 @@
+{
+  "_comment": "Optional metadata written from the original training notebook. If present, the Python service uses these values instead of the defaults in preprocessing.py / model.py. Delete this file once real values are filled in, or keep it as the single source of truth.",
+  "class_labels": [
+    "Actinic Keratosis",
+    "Basal Cell Carcinoma",
+    "Dermatofibroma",
+    "Melanoma",
+    "Nevus",
+    "Pigmented Benign Keratosis",
+    "Seborrheic Keratosis",
+    "Squamous Cell Carcinoma",
+    "Vascular Lesion"
+  ],
+  "input_size": [224, 224],
+  "preprocessing": "densenet",
+  "_how_to_fill": [
+    "1. class_labels: copy the keys of model's class_indices dict from the training notebook, in the EXACT output order (index 0 first).",
+    "2. input_size: the (height, width) the model was trained on, e.g. [224, 224] for DenseNet-201.",
+    "3. preprocessing: one of 'densenet', 'rescale', 'vgg', 'mobilenet', 'efficientnet' — match what the training code used."
+  ]
+}

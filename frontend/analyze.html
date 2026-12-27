@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analyze Image — Skin Cancer Detector</title>
+  <meta name="description" content="Upload a skin-lesion image for AI-assisted analysis across nine categories." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" data-icon="scan"></span>
+        <span>Skin Cancer <em>Detector</em></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#how-it-works">How It Works</a></li>
+        <li><a href="technology.html">AI Technology</a></li>
+        <li><a href="about.html">About Research</a></li>
+        <li><a href="history.html">History</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="analyze.html" class="btn btn-primary btn-sm">Analyze Now</a>
+        <button class="nav-toggle" aria-label="Toggle navigation" data-icon-html="menu"></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <h1>AI Image Analysis</h1>
+        <p>Upload a clear skin-lesion image for AI-assisted analysis.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: var(--s-4)">
+      <div class="container">
+        <div class="service-banner" id="service-banner">
+          <span data-icon="info"></span>
+          <span><strong>Checking AI service status&hellip;</strong> This preview is verifying whether the Python model service and Java backend are reachable.</span>
+        </div>
+
+        <div class="analyze-layout">
+          <div class="upload-card">
+            <!-- DROPZONE -->
+            <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Upload skin lesion image">
+              <div class="dz-icon"><span data-icon="upload"></span></div>
+              <h3>Drag &amp; drop your image here</h3>
+              <p>or click to browse your files</p>
+              <span class="formats">Supported: JPG, JPEG, PNG &middot; Max size 10 MB</span>
+              <input type="file" id="file-input" accept=".jpg,.jpeg,.png,image/jpeg,image/png" hidden />
+            </div>
+
+            <!-- PREVIEW -->
+            <div class="preview-area" id="preview-area">
+              <div class="preview-frame">
+                <img id="preview-img" alt="Selected skin lesion preview" />
+              </div>
+              <p class="file-meta" id="file-meta"></p>
+              <div class="preview-actions">
+                <button class="btn btn-secondary btn-sm" id="replace-btn"><span data-icon="refresh"></span> Replace image</button>
+                <button class="btn btn-danger btn-sm" id="remove-btn"><span data-icon="trash"></span> Remove image</button>
+              </div>
+              <div class="analyze-cta">
+                <button class="btn btn-primary btn-lg" id="analyze-btn">Analyze Image</button>
+              </div>
+            </div>
+
+            <!-- ALERTS -->
+            <div class="alert alert-error" id="alert-error"><span data-icon="alert"></span><span id="alert-error-text"></span></div>
+            <div class="alert alert-warn" id="alert-warn"><span data-icon="alert"></span><span id="alert-warn-text"></span></div>
+
+            <!-- ANALYZING -->
+            <div class="analyzing-panel" id="analyzing-panel">
+              <div class="loader-ring"></div>
+              <h3>Analyzing your image with our deep learning model&hellip;</h3>
+              <p>The image is being preprocessed and passed through the DenseNet-201 network.</p>
+              <div class="loader-steps">
+                <span class="loader-step" id="step-1"><span data-icon="checkCircle"></span> Preprocessing image</span>
+                <span class="loader-step" id="step-2"><span data-icon="checkCircle"></span> Running model inference</span>
+                <span class="loader-step" id="step-3"><span data-icon="checkCircle"></span> Preparing results</span>
+              </div>
+            </div>
+
+            <!-- RESULTS -->
+            <div class="results-panel" id="results-panel">
+              <div class="result-hero">
+                <div class="result-image">
+                  <img id="result-img" alt="Analyzed skin lesion" />
+                </div>
+                <div class="result-body">
+                  <span class="status-pill" id="status-pill"><span data-icon="checkCircle"></span> Analysis complete</span>
+                  <div>
+                    <div class="result-label">Highest-scoring category</div>
+                    <div class="predicted-class" id="predicted-class">&mdash;</div>
+                  </div>
+                  <div>
+                    <div class="result-label">Model score</div>
+                    <div class="confidence-row">
+                      <span class="confidence-value" id="confidence-value">0%</span>
+                      <span class="confidence-caption">raw model output for the predicted class</span>
+                    </div>
+                  </div>
+                  <div class="result-note">
+                    <span data-icon="alert"></span>
+                    <span>This is an experimental research model, not a diagnosis. Scores are raw model outputs, not clinically calibrated probabilities. Please consult a qualified dermatologist for any skin concern.</span>
+                  </div>
+                  <div class="result-actions">
+                    <button class="btn btn-secondary btn-sm" id="again-btn"><span data-icon="refresh"></span> Analyze another image</button>
+                    <button class="btn btn-secondary btn-sm" id="clear-btn"><span data-icon="trash"></span> Clear results</button>
+                    <button class="btn btn-primary btn-sm" id="save-btn"><span data-icon="save"></span> Save to history</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- RANKING -->
+              <div class="ranking-section">
+                <div class="ranking-card">
+                  <h3>Nine-Class Probability Analysis</h3>
+                  <div id="ranking-list"></div>
+                </div>
+              </div>
+
+              <!-- CHARTS -->
+              <div class="charts-grid">
+                <div class="charts-card">
+                  <h3>Score distribution (bar chart)</h3>
+                  <div class="chart-box"><canvas id="bar-chart"></canvas></div>
+                </div>
+                <div class="charts-card">
+                  <h3>Class composition (doughnut chart)</h3>
+                  <div class="chart-box"><canvas id="doughnut-chart"></canvas></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" style="color:#fff">
+            <span class="brand-mark" data-icon="scan"></span>
+            <span>Skin Cancer <em>Detector</em></span>
+          </a>
+          <p>AI-assisted skin-lesion image analysis for education and research, powered by a DenseNet-201 deep learning model.</p>
+        </div>
+        <div>
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="analyze.html">Analyze Image</a></li>
+            <li><a href="history.html">Prediction History</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Research</h4>
+          <ul>
+            <li><a href="about.html">About Research</a></li>
+            <li><a href="technology.html">AI Technology</a></li>
+            <li><a href="privacy.html">Privacy &amp; Disclaimer</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Important</h4>
+          <ul>
+            <li>For educational and research use only</li>
+            <li>Not a medical device</li>
+            <li>Not a substitute for professional care</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="footer-year"></span> Skin Cancer Detector — Academic Research Project</span>
+        <span>Experimental AI research platform · Not for clinical use</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script type="module" src="js/config.js"></script>
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/analyze.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy &amp; Disclaimer — Skin Cancer Detector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" data-icon="scan"></span>
+        <span>Skin Cancer <em>Detector</em></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#how-it-works">How It Works</a></li>
+        <li><a href="technology.html">AI Technology</a></li>
+        <li><a href="about.html">About Research</a></li>
+        <li><a href="history.html">History</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="analyze.html" class="btn btn-primary btn-sm">Analyze Now</a>
+        <button class="nav-toggle" aria-label="Toggle navigation" data-icon-html="menu"></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <h1>Privacy &amp; Disclaimer</h1>
+        <p>How your images and data are handled — and what this platform is not.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: var(--s-4)">
+      <div class="container prose">
+        <h2>Medical disclaimer</h2>
+        <div class="info-card">
+          <p style="color:var(--navy-800)">
+            This platform provides experimental AI-assisted skin-lesion image analysis for educational and
+            research purposes. Its predictions are not a medical diagnosis and must not replace professional
+            dermatological evaluation.
+          </p>
+        </div>
+        <ul>
+          <li>Skin Cancer Detector is <strong>not a medical device</strong> and is not approved for clinical use.</li>
+          <li>It <strong>cannot confirm cancer and cannot rule out cancer</strong>. Its outputs are raw model scores for a research demonstration.</li>
+          <li>Model scores are <strong>not clinically calibrated probabilities</strong> and can be wrong, confidently or otherwise.</li>
+          <li>If you have concerns about a skin lesion, please <strong>consult a qualified dermatologist</strong>. Do not delay professional care because of anything this platform shows.</li>
+        </ul>
+
+        <h2>How your uploaded image is handled</h2>
+        <ul>
+          <li>Your image is transmitted to the analysis service only when you press <strong>Analyze Image</strong>.</li>
+          <li>The image is processed in memory by the model and is <strong>not permanently stored</strong>.</li>
+          <li>Nothing about your image is written to the prediction history — only class scores, a score map and a timestamp.</li>
+          <li>The trained model file itself is kept private on the server side and is never served to the browser.</li>
+        </ul>
+
+        <h2>Prediction history</h2>
+        <ul>
+          <li>Saving a prediction to history is <strong>entirely optional</strong> and happens only when you press &ldquo;Save to history&rdquo;.</li>
+          <li>A saved record contains: the predicted class name, the model's confidence score for it, the full nine-class score map, and the date and time.</li>
+          <li>You can delete any saved record at any time from the History page.</li>
+        </ul>
+
+        <h2>Limitations of the model</h2>
+        <ul>
+          <li>The model was trained on ISIC skin-lesion photography. Photos taken with different lighting, distance, or equipment may produce less reliable results.</li>
+          <li>Image quality matters: blurred, cropped, or obscured lesion photos reduce the meaningfulness of any output.</li>
+          <li>The nine-class output assumes the image actually shows a skin lesion; unrelated images will still return scores, but they carry no meaning.</li>
+          <li>The model reflects the distribution of its training data and may perform unevenly across classes.</li>
+        </ul>
+
+        <h2>Research use</h2>
+        <p>
+          This platform exists to demonstrate an academic research project —
+          &ldquo;Enhancing Healthcare Using Generative Adversarial Networks: A Skin Cancer Application&rdquo; —
+          in a transparent, professionally engineered way. All outputs shown are genuine model outputs, and the
+          platform deliberately avoids simulating results when the AI service is offline.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" style="color:#fff">
+            <span class="brand-mark" data-icon="scan"></span>
+            <span>Skin Cancer <em>Detector</em></span>
+          </a>
+          <p>AI-assisted skin-lesion image analysis for education and research, powered by a DenseNet-201 deep learning model.</p>
+        </div>
+        <div>
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="analyze.html">Analyze Image</a></li>
+            <li><a href="history.html">Prediction History</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Research</h4>
+          <ul>
+            <li><a href="about.html">About Research</a></li>
+            <li><a href="technology.html">AI Technology</a></li>
+            <li><a href="privacy.html">Privacy &amp; Disclaimer</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Important</h4>
+          <ul>
+            <li>For educational and research use only</li>
+            <li>Not a medical device</li>
+            <li>Not a substitute for professional care</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="footer-year"></span> Skin Cancer Detector — Academic Research Project</span>
+        <span>Experimental AI research platform · Not for clinical use</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/config.js"></script>
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>

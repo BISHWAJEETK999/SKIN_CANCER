@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Technology — Skin Cancer Detector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" data-icon="scan"></span>
+        <span>Skin Cancer <em>Detector</em></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#how-it-works">How It Works</a></li>
+        <li><a href="technology.html">AI Technology</a></li>
+        <li><a href="about.html">About Research</a></li>
+        <li><a href="history.html">History</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="analyze.html" class="btn btn-primary btn-sm">Analyze Now</a>
+        <button class="nav-toggle" aria-label="Toggle navigation" data-icon-html="menu"></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <h1>AI Technology</h1>
+        <p>How images flow from upload to a nine-class deep learning analysis.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: var(--s-4)">
+      <div class="container prose">
+        <h2>The pipeline at a glance</h2>
+        <div class="architecture-flow">
+          <div class="arch-node">
+            <div class="icon-tile"><span data-icon="cloud"></span></div>
+            <div>
+              <h4>Frontend — HTML, CSS, JavaScript, Chart.js</h4>
+              <p>Uploads the image, validates type and size, and renders the results dashboard with ranked bars, a horizontal bar chart and a doughnut chart.</p>
+            </div>
+          </div>
+          <div class="arch-arrow"><span data-icon="chevron" style="transform:rotate(90deg)"></span></div>
+          <div class="arch-node">
+            <div class="icon-tile"><span data-icon="server"></span></div>
+            <div>
+              <h4>Java Spring Boot backend — REST APIs</h4>
+              <p>Receives the upload at <strong>POST /api/predict</strong>, validates it, forwards it to the Python AI service, and returns structured results. Also exposes <strong>GET /api/health</strong> and <strong>GET /api/history</strong>, and persists optional prediction records in MySQL via Spring Data JPA.</p>
+            </div>
+          </div>
+          <div class="arch-arrow"><span data-icon="chevron" style="transform:rotate(90deg)"></span></div>
+          <div class="arch-node">
+            <div class="icon-tile"><span data-icon="cpu"></span></div>
+            <div>
+              <h4>Python FastAPI AI service — TensorFlow &amp; Keras</h4>
+              <p>Loads the trained <strong>.h5</strong> model once at startup, applies the exact training-time preprocessing, runs genuine inference and returns all nine class scores. Exposes <strong>GET /health</strong> and <strong>POST /predict</strong>.</p>
+            </div>
+          </div>
+          <div class="arch-arrow"><span data-icon="chevron" style="transform:rotate(90deg)"></span></div>
+          <div class="arch-node">
+            <div class="icon-tile"><span data-icon="db"></span></div>
+            <div>
+              <h4>SQL database — prediction history</h4>
+              <p>Stores optional prediction records: predicted class, model score, timestamp. Images are never persisted.</p>
+            </div>
+          </div>
+        </div>
+
+        <h2>Deep learning</h2>
+        <p>
+          Deep learning uses layered neural networks to learn visual patterns directly from images. The
+          classification model in this project is a convolutional neural network built on the
+          <strong>DenseNet-201</strong> architecture — a densely connected network in which each layer receives
+          the feature maps of all preceding layers. That dense connectivity encourages feature reuse and makes
+          the architecture effective for fine-grained medical image analysis.
+        </p>
+
+        <h2>Generative Adversarial Networks (GANs)</h2>
+        <p>
+          A GAN pits two networks against each other: a <strong>generator</strong> that creates images and a
+          <strong>discriminator</strong> that tries to tell them apart from real ones. Through this competition
+          the generator learns to produce increasingly realistic images. In this research, GANs were used to
+          address the class-imbalance problem in the ISIC skin-lesion dataset by generating additional training
+          examples for under-represented lesion classes.
+        </p>
+
+        <h2>Conditional GANs and synthetic image generation</h2>
+        <p>
+          A <strong>conditional GAN (cGAN)</strong> extends a standard GAN by conditioning both the generator
+          and the discriminator on a class label. This makes it possible to request a synthetic example of a
+          specific lesion category, giving precise control over what the generator produces. The synthetic
+          images were blended with real training data to balance the classes before the classifier was trained.
+          This is a research data-augmentation technique; the synthetic images are training artifacts, not
+          clinical data.
+        </p>
+
+        <h2>Image preprocessing</h2>
+        <p>
+          Before inference, each uploaded image goes through the exact preprocessing pipeline used during
+          training, implemented in the Python service: resizing to the model's expected input size, RGB
+          conversion, and the original normalization scheme (including DenseNet-specific preprocessing where
+          the training code used it). Consistent preprocessing between training and inference is essential —
+          it is one of the most common sources of silent errors in deployed models, which is why this project
+          treats it as a first-class part of the pipeline.
+        </p>
+
+        <h2>Nine-class classification</h2>
+        <p>
+          The network's output layer produces one score per lesion category. The AI service returns
+          <strong>all nine scores</strong>, not only the maximum, and reports whether the model already emits
+          probabilities or raw logits — no assumptions are made. The frontend then renders the complete
+          distribution, ranks every class, and highlights the highest-scoring category. These are research
+          outputs, not clinically calibrated probabilities.
+        </p>
+
+        <div class="info-card">
+          <p><strong style="color:var(--navy-800)">Note:</strong> technical descriptions on this page reflect the architecture of the trained research model. If any detail differs for your specific checkpoint, the Python service's startup inspection is the source of truth — it verifies the model's actual input and output shapes at load time.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" style="color:#fff">
+            <span class="brand-mark" data-icon="scan"></span>
+            <span>Skin Cancer <em>Detector</em></span>
+          </a>
+          <p>AI-assisted skin-lesion image analysis for education and research, powered by a DenseNet-201 deep learning model.</p>
+        </div>
+        <div>
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="analyze.html">Analyze Image</a></li>
+            <li><a href="history.html">Prediction History</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Research</h4>
+          <ul>
+            <li><a href="about.html">About Research</a></li>
+            <li><a href="technology.html">AI Technology</a></li>
+            <li><a href="privacy.html">Privacy &amp; Disclaimer</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Important</h4>
+          <ul>
+            <li>For educational and research use only</li>
+            <li>Not a medical device</li>
+            <li>Not a substitute for professional care</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="footer-year"></span> Skin Cancer Detector — Academic Research Project</span>
+        <span>Experimental AI research platform · Not for clinical use</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/config.js"></script>
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>
