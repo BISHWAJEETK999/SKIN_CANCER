@@ -67,11 +67,17 @@ import { getHistory, deletePrediction } from "./app.js";
       });
       const conf = Number(row.confidence_score);
       const confStr = isNaN(conf) ? "—" : (conf <= 1 ? (conf * 100).toFixed(2) + "%" : conf.toFixed(2));
+      const patient = row.patient_name
+        ? '<span style="font-weight:600;color:var(--navy-800)">' + escapeHtml(row.patient_name) + "</span>" +
+          '<small style="display:block;color:var(--ink-300)">' +
+          escapeHtml(String(row.patient_age ?? "—")) + " · " + escapeHtml(row.patient_gender ?? "—") +
+          "</small>"
+        : '<span style="color:var(--ink-300)">—</span>';
       return "<tr>" +
         '<td>' + escapeHtml(dateStr) + "</td>" +
+        "<td>" + patient + "</td>" +
         '<td class="class-cell">' + escapeHtml(row.predicted_class) + "</td>" +
         '<td><span class="conf-pill">' + escapeHtml(confStr) + "</span></td>" +
-        "<td>recorded</td>" +
         '<td style="text-align:right"><button class="delete-btn" data-id="' + escapeHtml(row.id) + '" aria-label="Delete record">' +
           window.dermaIcon("trash") + "</button></td>" +
       "</tr>";

@@ -20,6 +20,10 @@ CREATE TABLE IF NOT EXISTS prediction_history (
   confidence_score DECIMAL(8,6) NOT NULL,
   model_scores     JSON         NOT NULL,
   model_status     VARCHAR(30)  NOT NULL DEFAULT 'success',
+  patient_name     VARCHAR(80)  NULL,
+  patient_age      INT          NULL,
+  patient_gender   VARCHAR(20)  NULL,
+  patient_notes    VARCHAR(255) NULL,
   created_at       TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (id),
   KEY idx_prediction_history_created_at (created_at)

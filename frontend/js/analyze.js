@@ -9,12 +9,14 @@ import { probeBackend, apiPredict, savePrediction } from "./app.js";
   let selectedFile = null;
   let lastResult = null;
   let backendOnline = false;
+  let patientDetails = null;
 
   const els = {};
 
   document.addEventListener("DOMContentLoaded", async () => {
     cacheEls();
     injectIcons();
+    initPatientForm();
     initDropzone();
     initButtons();
 
@@ -28,8 +30,52 @@ import { probeBackend, apiPredict, savePrediction } from "./app.js";
      "alert-warn", "alert-warn-text", "analyzing-panel", "results-panel",
      "service-banner", "predicted-class", "confidence-value", "status-pill",
      "ranking-list", "again-btn", "clear-btn", "save-btn", "result-img",
-     "step-1", "step-2", "step-3"
+     "step-1", "step-2", "step-3", "patient-section", "upload-section",
+     "result-patient"
     ].forEach(id => { els[id] = document.getElementById(id); });
+  }
+
+  /* ---------- Patient details (step 1) ---------- */
+  function initPatientForm() {
+    ["patient-name", "patient-age", "patient-gender"].forEach(id => {
+      const input = document.getElementById(id);
+      input.addEventListener("input", () => input.classList.remove("invalid"));
+      input.addEventListener("change", () => input.classList.remove("invalid"));
+    });
+    const proceed = document.createElement("button");
+    proceed.className = "btn btn-primary btn-lg";
+    proceed.style.marginTop = "20px";
+    proceed.textContent = "Continue to Upload";
+    proceed.addEventListener("click", validatePatientDetails);
+    els["patient-section"].appendChild(proceed);
+  }
+
+  function validatePatientDetails() {
+    hideAlerts();
+    const name = document.getElementById("patient-name");
+    const age = document.getElementById("patient-age");
+    const gender = document.getElementById("patient-gender");
+    let ok = true;
+
+    if (!name.value.trim()) { name.classList.add("invalid"); ok = false; }
+    const ageVal = parseInt(age.value, 10);
+    if (!ageVal || ageVal < 1 || ageVal > 120) { age.classList.add("invalid"); ok = false; }
+    if (!gender.value) { gender.classList.add("invalid"); ok = false; }
+
+    if (!ok) {
+      showAlert("error", "Please complete all required patient details before uploading an image.");
+      return;
+    }
+
+    patientDetails = {
+      patient_name: name.value.trim(),
+      patient_age: ageVal,
+      patient_gender: gender.value,
+      patient_notes: document.getElementById("patient-notes").value.trim() || null
+    };
+
+    els["upload-section"].style.display = "";
+    els["upload-section"].scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function injectIcons() {
@@ -147,6 +193,18 @@ import { probeBackend, apiPredict, savePrediction } from "./app.js";
     hideAlerts();
   }
 
+  function getPatientDetails() {
+    if (patientDetails) return patientDetails;
+    const name = document.getElementById("patient-name").value.trim();
+    if (!name) return null;
+    return {
+      patient_name: name,
+      patient_age: parseInt(document.getElementById("patient-age").value, 10) || null,
+      patient_gender: document.getElementById("patient-gender").value || null,
+      patient_notes: document.getElementById("patient-notes").value.trim() || null
+    };
+  }
+
   function formatSize(bytes) {
     if (bytes < 1024) return bytes + " B";
     if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
@@ -227,6 +285,15 @@ import { probeBackend, apiPredict, savePrediction } from "./app.js";
 
     els["predicted-class"].textContent = result.predicted_class;
     els["confidence-value"].textContent = pct(result.confidence_score);
+
+    const pd = getPatientDetails();
+    if (pd && els["result-patient"]) {
+      els["result-patient"].innerHTML =
+        '<span><strong>Patient:</strong> ' + escapeHtml(pd.patient_name) + '</span>' +
+        '<span><strong>Age:</strong> ' + escapeHtml(String(pd.patient_age)) + '</span>' +
+        '<span><strong>Gender:</strong> ' + escapeHtml(pd.patient_gender) + '</span>' +
+        (pd.patient_notes ? '<span><strong>Notes:</strong> ' + escapeHtml(pd.patient_notes) + '</span>' : '');
+    }
 
     els["ranking-list"].innerHTML = entries.map((e, i) => {
       const width = Math.max(1.5, isProbability ? e.score * 100 : e.score);
@@ -331,7 +398,7 @@ import { probeBackend, apiPredict, savePrediction } from "./app.js";
     btn.disabled = true;
     const original = btn.innerHTML;
     btn.textContent = "Saving…";
-    const res = await savePrediction(lastResult);
+    const res = await savePrediction({ ...lastResult, patient: getPatientDetails() });
     btn.disabled = false;
     btn.innerHTML = original;
     injectIcons();
@@ -345,6 +412,8 @@ import { probeBackend, apiPredict, savePrediction } from "./app.js";
   }
 
   function escapeHtml(s) {
+    if (s === null || s === undefined) return '';
+
     return String(s).replace(/[&<>"']/g, (c) => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[c]));

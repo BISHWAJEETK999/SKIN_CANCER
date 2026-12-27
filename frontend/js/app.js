@@ -169,7 +169,11 @@ async function savePrediction(result) {
     predicted_class: result.predicted_class,
     confidence_score: result.confidence_score,
     model_scores: result.all_class_probabilities,
-    model_status: result.prediction_status
+    model_status: result.prediction_status,
+    patient_name: result.patient?.patient_name || null,
+    patient_age: result.patient?.patient_age || null,
+    patient_gender: result.patient?.patient_gender || null,
+    patient_notes: result.patient?.patient_notes || null
   });
   if (error) return { saved: false, reason: error.message };
   return { saved: true };
@@ -180,7 +184,7 @@ async function getHistory() {
   if (!sb) return { data: [], source: "unconfigured" };
   const { data, error } = await sb
     .from("prediction_history")
-    .select("id, predicted_class, confidence_score, model_scores, created_at")
+    .select("id, predicted_class, confidence_score, model_scores, created_at, patient_name, patient_age, patient_gender")
     .order("created_at", { ascending: false })
     .limit(50);
   if (error) return { data: [], source: "error", error: error.message };
