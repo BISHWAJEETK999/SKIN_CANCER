@@ -16,7 +16,7 @@ const CANDIDATE_BASES = [
   CONFIG.API_BASE,
   "http://localhost:8000",
   "" // same origin
-].filter((v, i, a) => v !== undefined && a.indexOf(v) === i);
+].filter((v, i, a) => typeof v === "string" && a.indexOf(v) === i);
 
 let resolvedBase = null;
 let backendProbed = false;
@@ -121,8 +121,7 @@ function initFooterYear() {
    Backend probe + API layer
    ============================================================ */
 async function probeBackend() {
-  if (backendProbed) return resolvedBase !== null;
-  backendProbed = true;
+  if (resolvedBase !== null) return true;
   for (const base of CANDIDATE_BASES) {
     try {
       const res = await fetch(base + "/api/health", {
@@ -134,6 +133,7 @@ async function probeBackend() {
       }
     } catch (e) { /* try next */ }
   }
+  backendProbed = true;
   return false;
 }
 
@@ -146,6 +146,9 @@ async function apiPredict(file) {
     try {
       const body = await res.json();
       if (body && body.message) msg = body.message;
+      else if (body && body.detail) {
+        msg = typeof body.detail === "string" ? body.detail : "Python AI service returned a validation error.";
+      }
     } catch (e) { /* ignore */ }
     throw new Error(msg);
   }

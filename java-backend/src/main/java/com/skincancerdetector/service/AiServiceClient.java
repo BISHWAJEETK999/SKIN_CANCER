@@ -10,11 +10,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.util.LinkedMultiValueMap;
-import org.springframework.util.MultiValueMap;
+import org.springframework.http.MediaType;
+import org.springframework.http.client.MultipartBodyBuilder;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.multipart.MultipartFile;
@@ -53,14 +52,17 @@ public class AiServiceClient {
             }
         };
 
-        MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
-        body.add("file", imageResource);
+        MultipartBodyBuilder multipart = new MultipartBodyBuilder();
+        MediaType contentType = resolveImageType(file.getContentType());
+        multipart.part("file", imageResource)
+                .filename(imageResource.getFilename())
+                .contentType(contentType);
 
         try {
             ResponseEntity<String> response = restClient.post()
                     .uri(properties.getPredictPath())
                     .contentType(MediaType.MULTIPART_FORM_DATA)
-                    .body(body)
+                    .body(multipart.build())
                     .retrieve()
                     .toEntity(String.class);
 
@@ -88,6 +90,17 @@ public class AiServiceClient {
         } catch (Exception ex) {
             log.debug("AI service health check failed: {}", ex.getMessage());
             return null;
+        }
+    }
+
+    private MediaType resolveImageType(String contentType) {
+        if (contentType == null || contentType.isBlank()) {
+            return MediaType.APPLICATION_OCTET_STREAM;
+        }
+        try {
+            return MediaType.parseMediaType(contentType);
+        } catch (IllegalArgumentException ex) {
+            return MediaType.APPLICATION_OCTET_STREAM;
         }
     }
 
